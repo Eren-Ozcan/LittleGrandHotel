@@ -1,29 +1,31 @@
 rules_version = '2';
 
-// Little Grand Hotel — bulut kaydı güvenlik kuralları.
-// Yayınlama: Firebase Console → Firestore Database → Kurallar (ya da
-// `firebase deploy --only firestore:rules`). Kurulum: docs/cloud-save-setup.md
+// Little Grand Hotel — cloud save security rules.
+// Publishing: Firebase Console -> Firestore Database -> Rules (or
+// `firebase deploy --only firestore:rules`). Setup: docs/cloud-save-setup.md
 //
-// Tek koleksiyon: saves/{uid} — doküman kimliği oyuncunun Firebase UID'sidir.
+// Single collection: saves/{uid} — the document id is the player's Firebase UID.
 //   { payload: string, rev: int, schemaVersion: int, platform: string,
-//     summary: map<string,int>, updatedAt: Timestamp (sunucu damgası) }
+//     summary: map<string,int>, updatedAt: Timestamp (server stamp) }
 //
-// Doküman kimliği bilerek PLATFORMA ÖZGÜ bir kimlik (Play Games player_id /
-// Game Center) DEĞİL: aynı hesap Android ve iOS'ta aynı kayda ulaşsın diye.
+// The document id is deliberately NOT a PLATFORM-SPECIFIC id (Play Games
+// player_id / Game Center), so the same account reaches the same save on
+// Android and iOS.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /saves/{uid} {
-      // Oyuncu yalnızca KENDİ kaydını görür/yazar. list kapalı: tüm kayıtların
-      // taranmasını/enumerate edilmesini engeller.
+      // A player only reads/writes their OWN save. list is off: it prevents
+      // scanning/enumerating all saves.
       allow get: if request.auth != null && request.auth.uid == uid;
       allow list: if false;
 
-      // payload tavanı Firestore'un 1 MiB doküman sınırından ÇOK daha dar
-      // tutulur: gerçekçi en büyük kayıt (dolu otel + tüm dekor + tüm
-      // başarımlar) ~24 KB (tests/cloud_save_check.gd test 8). 60 KB ~2.5×
-      // içerik büyüme payı bırakır ve kötüye kullanan bir hesabın tek yazmada
-      // park edebileceği veriyi 400 KB'den düşürür. İstemcideki eş sınır:
-      // CloudPayload.MAX_PAYLOAD_BYTES — iki değer birlikte güncellenmeli.
+      // The payload cap is kept MUCH tighter than Firestore's 1 MiB document
+      // limit: the realistic largest save (full hotel + all decor + all
+      // achievements) is ~24 KB (tests/cloud_save_check.gd test 8). 60 KB
+      // leaves ~2.5x room for content growth and lowers what an abusive
+      // account can park in a single write from 400 KB. The matching limit on
+      // the client is CloudPayload.MAX_PAYLOAD_BYTES — THE TWO VALUES MUST BE
+      // UPDATED TOGETHER.
       allow create: if request.auth != null
                     && request.auth.uid == uid
                     && request.resource.data.payload is string
@@ -32,12 +34,13 @@ service cloud.firestore {
                     && request.resource.data.rev > 0
                     && request.resource.data.schemaVersion is int;
 
-      // `rev` monotonik bir sayaçtır ve geriye gitmesi KURAL DÜZEYİNDE
-      // yasaklanır: uzun süre çevrimdışı kalmış (bayat) bir istemci, başka bir
-      // cihazın yazdığı daha yeni kaydı EZEMEZ. Bu garanti istemci mantığına
-      // bırakılmaz — istemci kodu her zaman eski ya da değiştirilmiş olabilir.
-      // Cihaz saati hiçbir yerde karşılaştırmaya girmez (saati ileri alınmış
-      // bir cihaz aksi halde sonsuza dek "daha yeni" sayılırdı).
+      // `rev` is a monotonic counter and moving it backwards is forbidden AT
+      // THE RULES LEVEL: a stale client that has been offline for a long time
+      // CANNOT overwrite a newer save written by another device. This
+      // guarantee is not left to client logic — client code can always be
+      // outdated or tampered with. Device clocks never enter any comparison (a
+      // device with its clock set forward would otherwise count as "newer"
+      // forever).
       allow update: if request.auth != null
                     && request.auth.uid == uid
                     && request.resource.data.payload is string
@@ -46,11 +49,12 @@ service cloud.firestore {
                     && request.resource.data.schemaVersion is int
                     && request.resource.data.rev > resource.data.rev;
 
-      // Silme AÇIK ama yalnızca kaydın sahibi için. Kapalıyken oyun içindeki
-      // "Delete account data" yolu sessizce başarısız oluyordu; oysa Play'in
-      // hesap/veri silme şartı ve gizlilik politikamız buluttaki kopyanın da
-      // silinmesini gerektiriyor. Risk sınırlı: bir oyuncu ancak kendi
-      // dokümanını silebilir ve yerel kayıt zaten aynı akışta sıfırlanıyor.
+      // Deletion is ON, but only for the owner of the save. While it was off,
+      // the in-game "Delete account data" path failed silently; Play's
+      // account/data deletion requirement and our privacy policy both require
+      // the cloud copy to be deleted too. The risk is bounded: a player can
+      // only delete their own document, and the local save is already reset in
+      // the same flow.
       allow delete: if request.auth != null && request.auth.uid == uid;
     }
   }
