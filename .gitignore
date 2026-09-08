@@ -48,3 +48,8 @@ graphify-out/
 
 # Python bytecode from the promo scripts
 scripts/__pycache__/
+
+# Store upload assets — originals live in the private Eren-Ozcan/pictures repo
+# (see CLAUDE.md). README display images stay under docs/media/.
+docs/store/*.png
+docs/store/*.png.import

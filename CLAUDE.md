@@ -11,6 +11,15 @@ stored in two places:
    private `Eren-Ozcan/pictures` repo) — files are copied there and committed + pushed
    in that repo.
 
+The store upload images that used to be tracked under `docs/store/`
+(`feature_graphic_1024x500.png`, `icon_512.png`, `screenshot_1_overview.png`,
+`screenshot_2_lobby.png` and their `.import` files) are now gitignored — the
+README never rendered them, so they were pure store assets. They live in the
+private `pictures` repo under `LittleGrandHotel/repo-docs-store/`. The markdown
+and HTML under `docs/store/` (store listing, privacy policy, IAP notes) stays
+tracked. Their old blobs are still in git history; that was not rewritten,
+since screenshots are not secrets.
+
 **One exception (agreed 2026-08-18): `docs/media/`.** The README needs a playable-looking
 demo, and GitHub can only render files it can reach, so a small README set lives in the
 repo: `demo.gif` plus a few 540x960 stills, a couple of MB in total. Everything else —
