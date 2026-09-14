@@ -35,6 +35,21 @@ moving any ad trigger — in particular, interstitials are never shown on app
 open/resume (that scenario uses the App Open format), and the full-screen ad
 cooldown must stay persisted, not session-only.
 
+## Licensing
+
+This repo is proprietary: the root `LICENSE` is an all-rights-reserved notice
+(copyright Yilk Games), and GitHub therefore reports no open-source license.
+Never replace it with MIT or any other permissive licence, and never leave a
+scaffold's own LICENSE file (Expo's, Unity's, a starter template's) in the repo
+root — that would publish this project under someone else's terms.
+
+Third-party components are recorded in `THIRD-PARTY-NOTICES.md`: the Figtree and
+Pixelify Sans fonts (SIL OFL, texts in `assets/fonts/`), the AdMob addon (MIT,
+Poing Studios) and GodotGooglePlayBilling (MIT, Godot Engine contributors). Both
+addons must keep their `LICENSE` file — the MIT licence requires the notice to
+travel with the code. When adding a font, addon or asset pack: keep its licence
+text next to it, then add a row to the notices file.
+
 ## Studio-wide information
 
 For studio-wide questions that are not specific to this game — such as the Google
