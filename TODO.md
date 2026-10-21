@@ -671,7 +671,18 @@ device. Setup, reasoning and the remaining manual step: `docs/cloud-save-setup.m
 
 ### Yeni AAB gerekli — is_pristine sertleştirildi (2026-09-03)
 
-- [ ] **Yeni imzalı AAB derle + kapalı teste yükle.** `CloudPayload.is_pristine`
+- [x] **Done 2026-11-21: 1.0.7 (code 8) built, signed and submitted to Closed test - Alpha.**
+  All 22 tests passed (2426 checks). Signer SHA-1 `B1:00:9A:…:89:AF`. File:
+  `build/android/little-grand-hotel-1.0.7.aab` (65.7 MB). Play quick check flagged the
+  required `android.hardware.screen.portrait` feature; ignored on purpose (portrait-only
+  game, same device count as 1.0.6). Next: short device pass once review clears, then
+  promote this same build to production.
+  **Update, same day:** production was submitted too, without waiting for the device pass
+  (closed testing is no longer required once production access is granted). Production
+  release 8 (1.0.7), full rollout, 178 countries/regions (same set as Reefy). Submitting it
+  restarted the closed-test review, so both are now in one review. Managed publishing is
+  off: it goes live as soon as the review clears. Still worth a device pass after launch.
+- [x] ~~Yeni imzalı AAB derle + kapalı teste yükle.~~ `CloudPayload.is_pristine`
   (`src/cloud/cloud_payload.gd`) 8 sinyalden ~25 sinyale genişletildi; reefy
   `hasProgress()` paritesine getirildi (ekonomi tam eşleşme, prestij puanı,
   başarım, vardiya geçmişi, günlük ödül, blok satın alma, oda kirlilik/eşya,
