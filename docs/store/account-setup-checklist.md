@@ -86,6 +86,19 @@ recording so the next game does not repeat them:
   That is why <https://yilkgames.com/account-deletion/> was written — all three games use
   it, with `#data-only` as the second (data-without-account) URL.
 
+**Analytics, ⏳ to declare before the next release (2026-11-22).** Firebase Analytics was
+added in code (`src/autoload/analytics.gd`, called through JavaClassWrapper). It stays off until
+the UMP consent answer allows it. It is in no release yet; update the form before uploading the
+build that carries it:
+
+- **App activity → App interactions**: Collected = Yes, shared = No, purpose = Analytics,
+  required (it follows the consent answer, not a separate toggle).
+- **Device or other IDs**: already declared. Add purpose = Analytics (the Firebase
+  app-instance ID).
+- Events: room/item/bundle/floor/block purchases, shifts, cleaning, prestige, daily reward,
+  quests, achievements, level-ups, tutorial steps, ads and purchase steps. Each event also
+  carries the hotel level, star rating and prestige level.
+
 What this game actually does, and what was declared:
 
 | Data type | Collected | Shared | Purpose | Optional? |
