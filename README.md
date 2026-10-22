@@ -129,6 +129,9 @@ in the repo):
      -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 ^
      -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
    ```
+4. Firebase app settings: `android/build/res/values/firebase.xml` (gitignored, it holds the
+   Android API key). Copy it from the private studio backup; without it the build still
+   succeeds, but Firebase does not start and analytics stays silent.
 
 Once setup is complete, APK generation:
 

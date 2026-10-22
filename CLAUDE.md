@@ -50,6 +50,15 @@ addons must keep their `LICENSE` file — the MIT licence requires the notice to
 travel with the code. When adding a font, addon or asset pack: keep its licence
 text next to it, then add a row to the notices file.
 
+## Firebase app settings (kept out of git)
+
+`android/build/res/values/firebase.xml` holds the Firebase Android app settings, including
+the Android API key, for Firebase Analytics (`src/autoload/analytics.gd`). It is gitignored
+because this repo is public. The copy lives in `C:\Projects\pictures\LittleGrandHotel\firebase\`;
+copy it into place on a fresh clone. The key is restricted in Google Cloud to
+`com.littlegrandhotel.app` and its signing SHA-1s. Never commit it; check
+`git status` before committing after an export.
+
 ## Studio-wide information
 
 For studio-wide questions that are not specific to this game — such as the Google
