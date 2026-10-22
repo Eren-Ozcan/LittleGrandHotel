@@ -52,6 +52,9 @@
             </intent-filter>
         </activity-alias>
 
+        <!-- Firebase Analytics starts off; src/autoload/analytics.gd turns it on once the
+             ad-consent (UMP) answer allows it. -->
+        <meta-data android:name="firebase_analytics_collection_enabled" android:value="false" />
     </application>
 
 </manifest>

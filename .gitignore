@@ -53,3 +53,7 @@ scripts/__pycache__/
 # (see CLAUDE.md). README display images stay under docs/media/.
 docs/store/*.png
 docs/store/*.png.import
+
+# Firebase Android settings with the API key: kept out of this public repo.
+# Copy from C:\Projects\pictures\LittleGrandHotelirebaseirebase.xml (see CLAUDE.md).
+android/build/res/values/firebase.xml
