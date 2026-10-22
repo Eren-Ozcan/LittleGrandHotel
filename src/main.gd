@@ -633,6 +633,7 @@ func _maybe_show_tutorial() -> void:
 	if Game.tutorial_seen:
 		_after_tutorial()
 		return
+	Analytics.track("tutorial_begin")
 	_show_tutorial_step(0)
 
 
@@ -646,12 +647,14 @@ func _after_tutorial() -> void:
 func _show_tutorial_step(step: int) -> void:
 	_tutorial_clear_spotlight()
 	if step >= TUTORIAL_STEPS.size():
+		Analytics.track("tutorial_complete", {"steps": TUTORIAL_STEPS.size()})
 		_tutorial_step_index = -1
 		Game.tutorial_seen = true
 		Game.save_game()
 		_after_tutorial()
 		return
 	var s: Dictionary = TUTORIAL_STEPS[step]
+	Analytics.track("tutorial_step", {"step": step})
 	if String(s.get("type", "modal")) == "tap":
 		_tutorial_step_index = step
 		# Gerçek bir popup hâlâ açıksa (ör. az önce basılan Shift ikonunun kendi
@@ -665,6 +668,7 @@ func _show_tutorial_step(step: int) -> void:
 		func(): _show_tutorial_step(step + 1),
 		func():
 			# Dışına tıklayarak/ESC ile atlandı — tüm tutorial'ı görülmüş say.
+			Analytics.track("tutorial_skip", {"step": step})
 			Game.tutorial_seen = true
 			Game.save_game()
 			_after_tutorial())
@@ -768,6 +772,7 @@ func _stop_tutorial_pulse() -> void:
 ## "dokunmaya zorlama" tasarımı erişilebilirlik için hâlâ bir çıkış yolu
 ## bırakmalı (eski modal-zincirin dışına-tıkla/ESC ile atla desenine eşdeğer).
 func _on_tutorial_skip() -> void:
+	Analytics.track("tutorial_skip", {"step": _tutorial_step_index})
 	_tutorial_step_index = -1
 	_tutorial_clear_spotlight()
 	Game.tutorial_seen = true

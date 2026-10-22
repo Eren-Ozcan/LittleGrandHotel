@@ -250,6 +250,7 @@ func claim_daily_reward() -> Dictionary:
 	coins += int(reward.get("coins", 0))
 	gems += int(reward.get("gems", 0))
 	state_changed.emit()
+	Analytics.track("daily_reward_claim", {"streak": daily_streak})
 	return reward
 
 
@@ -486,6 +487,7 @@ func buy_block(floor_i: int) -> bool:
 	coins -= block_price(floor_i)
 	floor_blocks[floor_i - 1] = int(floor_blocks[floor_i - 1]) + 1
 	state_changed.emit()
+	Analytics.track("block_buy", {"floor": floor_i})
 	return true
 
 
@@ -506,6 +508,7 @@ func buy_floor() -> bool:
 	floor_blocks.append(DEFAULT_FLOOR_OPEN_WIDTH)
 	_check_progress()
 	state_changed.emit()
+	Analytics.track("floor_buy")
 	return true
 
 
@@ -700,6 +703,7 @@ func buy_auto_renew(hours: int) -> bool:
 	coins -= cost
 	auto_renew_hours_left += float(hours)
 	state_changed.emit()
+	Analytics.track("auto_renew_buy", {"hours": hours})
 	return true
 
 
@@ -733,6 +737,7 @@ func buy_staff_upgrade() -> bool:
 	staff_tier += 1
 	_check_progress()
 	state_changed.emit()
+	Analytics.track("staff_upgrade")
 	return true
 
 
@@ -782,6 +787,7 @@ func start_shift(hours: int) -> bool:
 		shift_history.pop_front()
 	_check_progress()
 	state_changed.emit()
+	Analytics.track("shift_start", {"hours": hours})
 	return true
 
 
@@ -810,6 +816,7 @@ func skip_shift() -> bool:
 	last_shift_hours = 0
 	_check_progress()
 	state_changed.emit()
+	Analytics.track("spend_virtual_currency", {"virtual_currency_name": "gem", "value": cost, "item_name": "skip_shift"})
 	return true
 
 
@@ -976,6 +983,7 @@ func clean_room(index: int) -> bool:
 	add_xp(2)
 	_check_progress()
 	state_changed.emit()
+	Analytics.track("room_clean")
 	return true
 
 
@@ -1086,6 +1094,7 @@ func buy_room(type: String) -> bool:
 	rooms.append(make_room(type, slot.x, slot.y))
 	_check_progress()
 	state_changed.emit()
+	Analytics.track("room_buy", {"room_type": type, "rooms": rooms.size()})
 	return true
 
 
@@ -1146,6 +1155,7 @@ func buy_item(room_index: int, item_id: String) -> bool:
 	rooms[room_index].items.append(item_id)
 	_check_progress()
 	state_changed.emit()
+	Analytics.track("item_buy", {"item_id": item_id, "premium": item_is_premium(it)})
 	return true
 
 
@@ -1171,6 +1181,7 @@ func upgrade_base(room_index: int, item_id: String) -> bool:
 	rooms[room_index]["base"] = base
 	_check_progress()
 	state_changed.emit()
+	Analytics.track("item_buy", {"item_id": item_id, "base": true})
 	return true
 
 
@@ -1219,6 +1230,7 @@ func buy_bundle(room_index: int, bundle_id: String) -> bool:
 			rooms[room_index].items.append(iid)
 	_check_progress()
 	state_changed.emit()
+	Analytics.track("bundle_buy", {"bundle_id": bundle_id})
 	return true
 
 
@@ -1265,6 +1277,7 @@ func sell_room(index: int) -> bool:
 	gems += room_sell_gem_value(index)
 	rooms.remove_at(index)
 	state_changed.emit()
+	Analytics.track("room_sell", {"rooms": rooms.size()})
 	return true
 
 
@@ -1404,6 +1417,7 @@ func do_prestige() -> bool:
 	prestige_points += prestige_gain()
 	prestige_level += 1
 	new_game()
+	Analytics.track("prestige", {"new_prestige_level": prestige_level})
 	return true
 
 

@@ -156,6 +156,7 @@ func purchase(product_id: String, on_result: Callable = Callable()) -> void:
 			on_result.call(true)
 		return
 
+	Analytics.track("iap_start", {"product_id": product_id})
 	if not _pending.has(product_id):
 		_pending[product_id] = []
 	if on_result.is_valid():
