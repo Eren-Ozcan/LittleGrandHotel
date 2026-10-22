@@ -131,13 +131,26 @@ func _request_consent_then_init() -> void:
 		func():
 			if consent_info.get_is_consent_form_available():
 				UserMessagingPlatform.load_consent_form(
-					func(form: ConsentForm): form.show(func(_err): _init_ads()),
-					func(_err): _init_ads()
+					func(form: ConsentForm): form.show(func(_err): _after_consent()),
+					func(_err): _after_consent()
 				)
 			else:
-				_init_ads(),
-		func(_err): _init_ads()
+				_after_consent(),
+		func(_err): _after_consent()
 	)
+
+
+## Analytics follows the consent answer (src/autoload/analytics.gd): events go out only
+## when consent is not required here or the player has answered the form.
+func _report_consent() -> void:
+	var status := UserMessagingPlatform.consent_information.get_consent_status()
+	Analytics.set_enabled(status == ConsentInformation.ConsentStatus.OBTAINED
+		or status == ConsentInformation.ConsentStatus.NOT_REQUIRED)
+
+
+func _after_consent() -> void:
+	_report_consent()
+	_init_ads()
 
 
 ## Ayarlar'daki "Ad preferences" satırı yalnızca gerçekten açılabilecekse
@@ -159,7 +172,7 @@ func show_privacy_options_form() -> void:
 		func():
 			if consent_info.get_is_consent_form_available():
 				UserMessagingPlatform.load_consent_form(
-					func(form: ConsentForm): form.show(func(_err): pass),
+					func(form: ConsentForm): form.show(func(_err): _report_consent()),
 					func(_err): pass
 				),
 		func(_err): pass
@@ -215,6 +228,7 @@ func show_rewarded(on_reward: Callable) -> void:
 	_rewarded_ad = null
 	var reward_listener := OnUserEarnedRewardListener.new()
 	reward_listener.on_user_earned_reward = func(_item):
+		Analytics.track("rewarded_ad", {"outcome": "rewarded"})
 		on_reward.call()
 		rewarded_ad_result.emit(true)
 	# Ödüllü reklam soğuma sayacını OKUMAZ (oyuncunun kendi isteğiyle açtığı,
@@ -276,6 +290,7 @@ func show_interstitial(show_if: bool = true) -> void:
 		_load_interstitial_ad()
 		return
 	_mark_full_screen_ad_shown()
+	Analytics.track("interstitial_shown")
 	_interstitial_ad.show()
 
 
