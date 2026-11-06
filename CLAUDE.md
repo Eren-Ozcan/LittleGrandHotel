@@ -2,14 +2,7 @@
 
 ## Store / Marketing Assets
 
-Marketing assets such as store listing graphics, feature graphic, icon and the
-full-resolution store screenshots are **never committed to this public repo**. They are
-stored in two places:
-
-1. Local, gitignored copy: `docs/store-assets-originals/`.
-2. Private backup repo: `C:\Projects\pictures\LittleGrandHotel\` (local clone of the
-   private `Eren-Ozcan/pictures` repo) — files are copied there and committed + pushed
-   in that repo.
+Pictures repo folder: `C:\Projects\pictures\LittleGrandHotel\`.
 
 The store upload images that used to be tracked under `docs/store/`
 (`feature_graphic_1024x500.png`, `icon_512.png`, `screenshot_1_overview.png`,
@@ -30,20 +23,15 @@ the 1080x1920 originals, `demo.mp4`, feature graphic, icon — stays out, under
 ## Ad placement policy
 
 Ad triggers, cooldowns and consent flow follow the studio-wide rules in
-`C:\Projects\pictures\ADS_POLICY.md` (private repo). Read it before adding or
+`C:\Projects\kb\studio\ADS_POLICY.md`. Read it before adding or
 moving any ad trigger — in particular, interstitials are never shown on app
 open/resume (that scenario uses the App Open format), and the full-screen ad
 cooldown must stay persisted, not session-only.
 
 ## Licensing
 
-This repo is proprietary: the root `LICENSE` is an all-rights-reserved notice
-(copyright Yilk Games), and GitHub therefore reports no open-source license.
-Never replace it with MIT or any other permissive licence, and never leave a
-scaffold's own LICENSE file (Expo's, Unity's, a starter template's) in the repo
-root — that would publish this project under someone else's terms.
-
-Third-party components are recorded in `THIRD-PARTY-NOTICES.md`: the Figtree and
+Proprietary repo (all-rights-reserved `LICENSE`, Yilk Games); never replace it or leave a
+scaffold's LICENSE in the root. Third-party components are recorded in `THIRD-PARTY-NOTICES.md`: the Figtree and
 Pixelify Sans fonts (SIL OFL, texts in `assets/fonts/`), the AdMob addon (MIT,
 Poing Studios) and GodotGooglePlayBilling (MIT, Godot Engine contributors). Both
 addons must keep their `LICENSE` file — the MIT licence requires the notice to
@@ -58,10 +46,3 @@ because this repo is public. The copy lives in `C:\Projects\pictures\LittleGrand
 copy it into place on a fresh clone. The key is restricted in Google Cloud to
 `com.littlegrandhotel.app` and its signing SHA-1s. Never commit it; check
 `git status` before committing after an export.
-
-## Studio-wide information
-
-For studio-wide questions that are not specific to this game — such as the Google
-account, the Play Console developer account, or the status of yilkgames.com /
-yilkgames_web — `C:\Projects\pictures\STUDIO.md` is the single source of truth and is
-not duplicated here.
