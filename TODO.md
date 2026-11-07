@@ -1279,3 +1279,9 @@ oyun durumunda yeniden render edilmesi.
 ### Long term
 - [x] **Cross-device restore proven** (2026-08-08) — this entry claimed "nobody has ever signed in with a real Google account" long after that stopped being true; the Done section above ("Superseded 2026-08-08") records the OAuth Desktop client being created, linking run against a real account, and a save moved between two real devices. What is genuinely still open is narrower and lives there: whether Google demands a verification review before the consent screen can be published to all players. The Play Games / Game Center decision is unchanged — a platform-specific identity would break the "one player, one save on Android and iOS" model, argued at the top of `src/autoload/cloud_save.gd`.
 - [ ] Visual variation for the weekly theme (not just color, but decor/asset changes)
+
+### Web portal distribution (decided 2026-12-05)
+- [ ] Later: web portal release (Poki / CrazyGames / multi-portal). Decision for now: none, focus stays on mobile. A portal needs a separate web build, the portal ad SDK and a revenue-share review; Poki exclusivity would close the other portals. See `C:/Projects/kb/research/_kararlar_cevap.md` round 4.
+
+### CI (decided 2026-12-05)
+- [ ] Later: GitHub Actions workflow that runs the headless check scenes under `tests/` on every push (no export step). Decision for now: none; set it up when frequent changes start again. See `C:/Projects/kb/research/_kararlar_cevap.md` round 4.
