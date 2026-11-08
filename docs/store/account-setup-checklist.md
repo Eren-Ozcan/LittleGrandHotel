@@ -40,9 +40,11 @@ were created and wired into the code:
   (`src/autoload/ads.gd` → `_REWARDED_AD_UNIT_ID`)
 - **Interstitial ad unit**: `ca-app-pub-9709993577664180/5208302053`
   (`src/autoload/ads.gd` → `_INTERSTITIAL_AD_UNIT_ID`) — `show_interstitial()` is
-  implemented (5 min session cooldown) and called from `main.gd` at three natural
-  break points: shift end, app resume (`NOTIFICATION_APPLICATION_FOCUS_IN`), and
-  every 12th room/upgrade purchase (`_maybe_show_upgrade_ad`).
+  implemented (5 min cooldown, persisted across launches and shared with App Open)
+  and called from `main.gd` at two natural break points: shift end and every 12th
+  room/upgrade purchase (`_maybe_show_upgrade_ad`). App resume
+  (`NOTIFICATION_APPLICATION_FOCUS_IN`) uses the App Open format instead
+  (`_try_app_open_ad`); interstitials are never shown on app open or resume.
 
 Note: it can take ~1 hour on the AdMob side for new ad units to start serving real
 ads.

@@ -2,10 +2,11 @@
 
 **Status: the Firebase project exists and the values in `src/cloud/firebase_config.gd`
 are filled in (2026-08-07).** Anonymous cloud save is live. Google account linking is
-implemented in the game (`src/cloud/google_signin.gd`) but has never been run against a
-real account, because the OAuth **Desktop app** client it needs does not exist yet —
-that is step 7 below and it is the one thing still waiting on a human. Nothing breaks
-while it is missing; linking simply stays unavailable.
+implemented in the game (`src/cloud/google_signin.gd`). The OAuth **Desktop app** client
+(step 7 below) was created on 2026-08-08, linking was run against a real account and a
+save was moved between two real devices (TODO.md, "Superseded 2026-08-08"). Still open:
+whether Google requires a verification review before the consent screen is published to
+all players.
 
 | | |
 |---|---|

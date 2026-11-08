@@ -8,7 +8,7 @@ What's done and the roadmap: [TODO.md](TODO.md)
 
 **https://eren-ozcan.github.io/LittleGrandHotel/**
 
-The web build is the full game, not a cut-down teaser: every room, quest and
+The web demo is the full game, not a cut-down teaser: every room, quest and
 achievement is there. Three differences from the phone build — it always starts in
 English (the language can still be changed in Settings), there are no ads and no
 in-app purchases (both are Android-only paths), and the save lives in the browser's
@@ -67,9 +67,10 @@ cover the same ground without a second mechanism to explain. The save format is 
 Saves are also backed up to Firebase (anonymous sign-in + a single Firestore document,
 over REST — Godot has no Firebase SDK). The backup is restored on every launch of the
 same install, and conflicts are resolved by the player rather than merged automatically.
-Google account linking — what would make a save follow the player to a *new* device — is
-implemented but not yet usable: it needs an OAuth client that has not been created, so it
-has never been run against a real account. Setup and reasoning:
+Google account linking makes a save follow the player to a *new* device. It was run
+against a real account and a save was moved between two real devices on 2026-08-08; still
+open is whether Google requires a verification review before the consent screen is
+published to all players. Setup and reasoning:
 [docs/cloud-save-setup.md](docs/cloud-save-setup.md).
 
 Shipped with the Hotel City review release (after studying the original game's guide +
@@ -89,11 +90,11 @@ tools\Godot_v4.7-stable_win64.exe --path .
 
 ## Tests
 
-The whole suite — 16 tests, ~2200 assertions — runs from one script:
+The whole suite — 22 tests, ~2400 assertions — runs from one script:
 
 ```powershell
 pwsh tests/run_all.ps1            # everything
-pwsh tests/run_all.ps1 -Headless  # skips the two that need a window (CI)
+pwsh tests/run_all.ps1 -Headless  # skips the four that need a window (CI)
 pwsh tests/run_all.ps1 -Filter cloud
 ```
 
@@ -139,7 +140,7 @@ Once setup is complete, APK generation:
 tools\Godot_v4.7-stable_win64_console.exe --headless --path . --export-debug "Android" build/android/little-grand-hotel.apk
 ```
 
-## Web export (the playable demo)
+## Web export (the web demo)
 
 The `Web` preset is single-threaded on purpose: a threaded Godot web build needs the
 cross-origin isolation headers (`COOP`/`COEP`), and GitHub Pages cannot send them. The

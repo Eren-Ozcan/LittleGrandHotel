@@ -7,7 +7,7 @@ duruyor ki bir dahaki sefere sıfırdan aranmasın.
 Hepsini çalıştırmak:
 
 ```powershell
-pwsh tests/run_all.ps1            # 16 test
+pwsh tests/run_all.ps1            # 22 test
 pwsh tests/run_all.ps1 -Headless  # pencere gerektirenleri atlar (CI)
 pwsh tests/run_all.ps1 -Filter cloud
 ```

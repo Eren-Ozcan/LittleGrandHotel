@@ -46,7 +46,7 @@
 - [x] Achievements system: 13 permanent goals (`data/achievements.json`), listed in the Quests popup, save v4
 - [x] Prestige system: hand over the hotel at level 20 for a permanent +20% income multiplier, save v5
 - [x] Weekly decoration theme: serverless, deterministic via `Game.current_week_index()` (7 themes)
-- [x] Shareable save code (base64, export/import from Settings) — at this point it was the *alternative* to cloud saves; real cloud save came later, see "Cloud save + Google account linking" below. The code still exists and is still the only transfer path that has actually been proven to work.
+- [x] Shareable save code (base64, export/import from Settings) — at this point it was the *alternative* to cloud saves; real cloud save came later, see "Cloud save + Google account linking" below. Later retired from the UI in favour of Google account linking, proven across two real devices on 2026-08-08; `export_save_code`/`import_save_code` stay in `game.gd` only as the fuzz test's attack surface.
 - [x] Android export: `export_presets.cfg` + ETC2 compression + locally signed debug APK verified
 
 ### Level design review + modern consumption habits (July 2026)
@@ -1190,9 +1190,8 @@ oyun durumunda yeniden render edilmesi.
       (https://eren-ozcan.github.io/LittleGrandHotel/). The release badge is deliberately
       not done: there is no tag or GitHub release at all, and a `v1.0.0` only means
       something once the game is actually on Play — decided 2026-08-20 to wait. The repo
-      also carries no licence, which is the intended state for a commercial game: no
-      licence means all rights reserved, whereas MIT/Apache would let anyone ship this
-      code as their own game.
+      has carried an all-rights-reserved `LICENSE` since 2026-09-14 (`561704c`);
+      MIT/Apache would let anyone ship this code as their own game.
 - [x] **Describe the playable demo in the README** (2026-08-20) — GitHub Pages turned out
       to be on already (`gh-pages`, root, status `built`) and
       https://eren-ozcan.github.io/LittleGrandHotel/ serves the game; verified with a
