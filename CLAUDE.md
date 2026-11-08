@@ -1,5 +1,12 @@
 # LittleGrandHotel
 
+## Vision (summary; full text in docs/VISION.md)
+Pillars, in priority order: 1) Unhurried growth 2) Pride in your own hotel 3) Cute dollhouse charm 4) Small daily moments 5) Fair monetization
+Never: ads/IAP on web; interstitials on app open/resume; landscape; manual save-transfer UI.
+Read docs/VISION.md before designing a new feature or a pillar-related change.
+Stop and ask the user when a task conflicts with a firm item or the Never list.
+Never edit VISION.md without the user's approval; update this summary in the same step.
+
 ## Store / Marketing Assets
 
 Pictures repo folder: `C:\Projects\pictures\LittleGrandHotel\`.
