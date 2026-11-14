@@ -88,7 +88,7 @@ recording so the next game does not repeat them:
   That is why <https://yilkgames.com/account-deletion/> was written — all three games use
   it, with `#data-only` as the second (data-without-account) URL.
 
-**Analytics, ⏳ to declare before the next release (2026-11-22).** Firebase Analytics was
+**Analytics, ✅ declared 2026-12-10 with 1.0.8 / version code 9 (noted 2026-11-22).** Firebase Analytics was
 added in code (`src/autoload/analytics.gd`, called through JavaClassWrapper). It stays off until
 the UMP consent answer allows it. It is in no release yet; update the form before uploading the
 build that carries it:
