@@ -50,6 +50,7 @@ func _ready() -> void:
 	var cloud := get_node_or_null("/root/CloudSave")
 	if cloud:
 		cloud.disable_for_capture()
+	get_node("/root/Game").capture_mode = true
 	_build_showcase_state()
 	# "lang=tr" forces the UI language so a localised screenshot set can be
 	# rendered from the same showcase hotel. It is applied after the state is

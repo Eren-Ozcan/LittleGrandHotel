@@ -166,6 +166,11 @@ func is_enabled() -> bool:
 func disable_for_capture() -> void:
 	_capture_mode = true
 	set_process(false)
+	# _ready() connected this while the cloud was still enabled; left in place,
+	# the capture's fake hotel marks the state dirty and rewrites cloud_state.json.
+	var game := get_node_or_null("/root/Game")
+	if game and game.state_changed.is_connected(_on_game_state_changed):
+		game.state_changed.disconnect(_on_game_state_changed)
 
 
 func has_conflict() -> bool:

@@ -173,6 +173,9 @@ var poke_count: int = 0
 var last_catch_unix: float = 0.0
 
 var _autosave_acc := 0.0
+## Set by the marketing capture tool (tests/showcase.gd): Game then holds a fake
+## hotel, so save_game() must never write it over the developer's real save.
+var capture_mode := false
 var _rooms_changed_in_sim := false
 
 
@@ -1585,6 +1588,8 @@ func _save_dict() -> Dictionary:
 
 
 func save_game(path: String = SAVE_PATH) -> void:
+	if capture_mode:
+		return
 	simulate_to(now())
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	if f:
